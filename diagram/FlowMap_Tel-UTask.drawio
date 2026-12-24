@@ -1,0 +1,91 @@
+<mxfile host="app.diagrams.net" version="24.0.0">
+  <diagram id="Flow-map_Tel-UTask" name="Flow-map Tel-UTask">
+    <mxGraphModel dx="1400" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1700" pageHeight="1300" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="cluster_user" value="Pengguna" style="rounded=1;arcSize=6;whiteSpace=wrap;html=1;verticalAlign=top;fontStyle=1;fontSize=14;fillColor=#F5F6F8;strokeColor=#D0D5DD;" vertex="1" parent="1">
+          <mxGeometry x="11" y="11" width="216" height="494" as="geometry" />
+        </mxCell>
+        <mxCell id="cluster_sys" value="Tel-UTask" style="rounded=1;arcSize=6;whiteSpace=wrap;html=1;verticalAlign=top;fontStyle=1;fontSize=14;fillColor=#FDECEE;strokeColor=#F4B5BF;" vertex="1" parent="1">
+          <mxGeometry x="531" y="178" width="1042" height="148" as="geometry" />
+        </mxCell>
+        <mxCell id="cluster_ext" value="Layanan Eksternal" style="rounded=1;arcSize=6;whiteSpace=wrap;html=1;verticalAlign=top;fontStyle=1;fontSize=14;fillColor=#EFF8FF;strokeColor=#B2DDFF;" vertex="1" parent="1">
+          <mxGeometry x="1361" y="338" width="198" height="386" as="geometry" />
+        </mxCell>
+        <mxCell id="mhs" value="Mahasiswa&lt;br&gt;(UC-01)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#98A2B3;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="59" y="51" width="120" height="54" as="geometry" />
+        </mxCell>
+        <mxCell id="kk" value="Ketua Kelas /&lt;br&gt;Asisten (UC-03)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#98A2B3;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="39" y="148" width="159" height="54" as="geometry" />
+        </mxCell>
+        <mxCell id="ketua" value="Ketua Kelompok&lt;br&gt;(UC-02)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#98A2B3;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="38" y="246" width="161" height="54" as="geometry" />
+        </mxCell>
+        <mxCell id="agt" value="Anggota Kelompok&lt;br&gt;(UC-01)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#98A2B3;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="62" y="343" width="113" height="54" as="geometry" />
+        </mxCell>
+        <mxCell id="adm" value="Administrator Sistem&lt;br&gt;Akademik (UC-04)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#98A2B3;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="22" y="440" width="194" height="54" as="geometry" />
+        </mxCell>
+        <mxCell id="app" value="Aplikasi Android&lt;br&gt;Tel-UTask" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#C8102E;fontColor=#FFFFFF;strokeColor=#C8102E;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="541" y="246" width="162" height="54" as="geometry" />
+        </mxCell>
+        <mxCell id="api" value="Server Tel-UTask&lt;br&gt;(RESTful API)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#98A2B3;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="925" y="262" width="167" height="54" as="geometry" />
+        </mxCell>
+        <mxCell id="db" value="Basis Data&lt;br&gt;(tugas, sub-tugas,&lt;br&gt;pengingat, kelompok)" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=12;fillColor=#FFFFFF;strokeColor=#98A2B3;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="1359" y="218" width="202" height="98" as="geometry" />
+        </mxCell>
+        <mxCell id="sso" value="SSO Tel-U" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#98A2B3;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="1403" y="378" width="115" height="49" as="geometry" />
+        </mxCell>
+        <mxCell id="krs" value="Layanan Profil&lt;br&gt;&amp; KRS" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#98A2B3;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="1388" y="470" width="146" height="54" as="geometry" />
+        </mxCell>
+        <mxCell id="celoe" value="CeLOE LMS" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#98A2B3;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="1397" y="567" width="127" height="49" as="geometry" />
+        </mxCell>
+        <mxCell id="fcm" value="Layanan Notifikasi&lt;br&gt;(FCM)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#98A2B3;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="1372" y="659" width="177" height="54" as="geometry" />
+        </mxCell>
+        <mxCell id="f0" value="1. Login, catat tugas, status,&lt;br&gt;filter  /  9. dashboard, rekomendasi,&lt;br&gt;analitik, notifikasi" style="endArrow=block;endFill=1;html=1;fontSize=11;strokeColor=#475467;fontColor=#344054;labelBackgroundColor=#FFFFFF;startArrow=block;startFill=1;" edge="1" parent="1" source="mhs" target="app">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="f1" value="Catat tugas non-CeLOE&lt;br&gt;&amp; perbarui status" style="endArrow=block;endFill=1;html=1;fontSize=11;strokeColor=#475467;fontColor=#344054;labelBackgroundColor=#FFFFFF;startArrow=block;startFill=1;" edge="1" parent="1" source="kk" target="app">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="f2" value="Tambah anggota (NIM),&lt;br&gt;bagikan sub-tugas" style="endArrow=block;endFill=1;html=1;fontSize=11;strokeColor=#475467;fontColor=#344054;labelBackgroundColor=#FFFFFF;startArrow=block;startFill=1;" edge="1" parent="1" source="ketua" target="app">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="f3" value="Terima penugasan,&lt;br&gt;perbarui progres" style="endArrow=block;endFill=1;html=1;fontSize=11;strokeColor=#475467;fontColor=#344054;labelBackgroundColor=#FFFFFF;startArrow=block;startFill=1;" edge="1" parent="1" source="agt" target="app">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="f4" value="Kelola hak akses, integrasi &amp;amp;&lt;br&gt;data semester (sisi peladen)" style="endArrow=block;endFill=1;html=1;fontSize=11;strokeColor=#475467;fontColor=#344054;labelBackgroundColor=#FFFFFF;dashed=1;dashPattern=1 4;edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0.15;entryY=1;entryDx=0;entryDy=0;" edge="1" parent="1" source="adm" target="api">
+          <mxGeometry x="-0.35" relative="1" as="geometry"><mxPoint as="offset" /></mxGeometry>
+        </mxCell>
+        <mxCell id="f5" value="2. Kirim/terima data&lt;br&gt;(HTTPS, JSON)" style="endArrow=block;endFill=1;html=1;fontSize=11;strokeColor=#475467;fontColor=#344054;labelBackgroundColor=#FFFFFF;startArrow=block;startFill=1;" edge="1" parent="1" source="app" target="api">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="f6" value="6. Simpan &amp; baca data" style="endArrow=block;endFill=1;html=1;fontSize=11;strokeColor=#475467;fontColor=#344054;labelBackgroundColor=#FFFFFF;startArrow=block;startFill=1;" edge="1" parent="1" source="api" target="db">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="f7" value="3. Verifikasi token&lt;br&gt;otorisasi" style="endArrow=block;endFill=1;html=1;fontSize=11;strokeColor=#475467;fontColor=#344054;labelBackgroundColor=#FFFFFF;edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;exitX=0.9;exitY=1;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="api" target="sso">
+          <mxGeometry x="0.55" relative="1" as="geometry"><mxPoint as="offset" /></mxGeometry>
+        </mxCell>
+        <mxCell id="f8" value="4. Ambil profil &amp;&lt;br&gt;mata kuliah aktif" style="endArrow=block;endFill=1;html=1;fontSize=11;strokeColor=#475467;fontColor=#344054;labelBackgroundColor=#FFFFFF;edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;exitX=0.75;exitY=1;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="api" target="krs">
+          <mxGeometry x="0.55" relative="1" as="geometry"><mxPoint as="offset" /></mxGeometry>
+        </mxCell>
+        <mxCell id="f9" value="5. Ambil daftar&lt;br&gt;tugas &amp; tenggat" style="endArrow=block;endFill=1;html=1;fontSize=11;strokeColor=#475467;fontColor=#344054;labelBackgroundColor=#FFFFFF;edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;exitX=0.6;exitY=1;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="api" target="celoe">
+          <mxGeometry x="0.55" relative="1" as="geometry"><mxPoint as="offset" /></mxGeometry>
+        </mxCell>
+        <mxCell id="f10" value="7. Jadwal pengingat &amp;&lt;br&gt;pemberitahuan penugasan" style="endArrow=block;endFill=1;html=1;fontSize=11;strokeColor=#475467;fontColor=#344054;labelBackgroundColor=#FFFFFF;edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;exitX=0.45;exitY=1;exitDx=0;exitDy=0;entryX=0;entryY=0.25;entryDx=0;entryDy=0;" edge="1" parent="1" source="api" target="fcm">
+          <mxGeometry x="0.55" relative="1" as="geometry"><mxPoint as="offset" /></mxGeometry>
+        </mxCell>
+        <mxCell id="f11" value="8. Push notification" style="endArrow=block;endFill=1;html=1;fontSize=11;strokeColor=#475467;fontColor=#344054;labelBackgroundColor=#FFFFFF;dashed=1;edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;exitX=0;exitY=0.9;exitDx=0;exitDy=0;entryX=0.75;entryY=1;entryDx=0;entryDy=0;" edge="1" parent="1" source="fcm" target="app">
+          <mxGeometry x="-0.2" relative="1" as="geometry"><mxPoint as="offset" /></mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
