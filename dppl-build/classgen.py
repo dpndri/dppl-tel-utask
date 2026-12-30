@@ -12,9 +12,9 @@ FONT = f'fontFamily=Helvetica;fontSize={F};'
 # posisi kiri-atas tiap kelas
 POS = {
     'SesiLogin': (0, 40), 'Pengguna': (0, 232), 'Admin': (0, 420),
-    'KRS': (230, 40), 'Mahasiswa': (230, 232), 'KetuaKelompok': (230, 440), 'KelompokTugasBesar': (230, 600),
-    'DetailKRS': (500, 100), 'KetuaKelas': (500, 440), 'AnggotaKelompok': (500, 600),
-    'MataKuliah': (770, 40), 'Tugas': (770, 185), 'SubTugas': (770, 635),
+    'KRS': (230, 40), 'Mahasiswa': (230, 232), 'KetuaKelompok': (230, 500), 'KelompokTugasBesar': (230, 625),
+    'DetailKRS': (500, 100), 'KetuaKelas': (500, 500), 'AnggotaKelompok': (500, 625),
+    'MataKuliah': (770, 20), 'Tugas': (770, 185), 'SubTugas': (770, 675),
     'Pengingat': (1030, 130), 'RekomendasiPrioritas': (1030, 325), 'AnalitikTugas': (1030, 450),
 }
 
@@ -36,12 +36,14 @@ def baca_kelas(src):
     return kelas
 
 
-def buat(src, path, tambahan):
+def buat(src, path, tambahan, atribut=None):
     """Tulis diagram ke path. tambahan = {kelas: [operasi]} dari sequence diagram."""
     kelas = baca_kelas(src)
     missing = set(POS) ^ set(kelas)
     if missing:
         raise ValueError(f'kelas tidak cocok dengan tata letak: {missing}')
+    for nama, daftar in (atribut or {}).items():
+        kelas[nama][0].extend('+ ' + a for a in daftar)
     ditambah = 0
     for nama, ops in tambahan.items():
         attr, lama = kelas[nama]
@@ -88,8 +90,8 @@ def buat(src, path, tambahan):
     teks('0..*', 87, bawah('SesiLogin') + 2); teks('1', 87, 214, 16); teks('memiliki', 20, 196, 70, True)
     edge([(230, 280), (170, 280)], gen)
     edge([(85, 420), (85, bawah('Pengguna'))], gen)
-    edge([(315, 440), (315, bawah('Mahasiswa'))], gen)
-    edge([(585, 440), (585, 415), (315, 415), (315, bawah('Mahasiswa'))], gen)
+    edge([(315, 500), (315, bawah('Mahasiswa'))], gen)
+    edge([(585, 500), (585, 478), (315, 478), (315, bawah('Mahasiswa'))], gen)
     edge([(315, bawah('KRS')), (315, 232)], plain)
     teks('0..*', 317, bawah('KRS') + 2); teks('1', 317, 214, 16); teks('dimiliki oleh', 225, 180, 88, True, 'right')
     edge([(400, 70), (770, 70)], plain)
@@ -98,29 +100,30 @@ def buat(src, path, tambahan):
     edge([(400, 270), (770, 270)], plain)
     teks('1', 406, 252, 16); teks('0..*', 726, 252); teks('mengelola', 545, 262, 80, True)
     edge([(855, bawah('MataKuliah')), (855, 185)], plain)
-    teks('1', 857, bawah('MataKuliah') + 1, 16); teks('0..*', 857, 168); teks('memiliki', 783, 160, 70, True)
-    edge([(670, 470), (720, 470), (720, 430), (770, 430)], plain)
-    teks('0..1', 672, 472); teks('0..*', 732, 412); teks('mencatat', 678, 446, 76, True)
+    teks('1', 857, bawah('MataKuliah') + 1, 16); teks('0..*', 857, 168); teks('memiliki', 783, 153, 70, True)
+    edge([(670, 530), (720, 530), (720, 440), (770, 440)], plain)
+    teks('0..1', 672, 532); teks('0..*', 732, 422); teks('mencatat', 678, 477, 76, True)
     edge([(1030, 225), (940, 225)], plain)
     teks('0..*', 1000, 227, 30); teks('1', 944, 227, 16); teks('dijadwalkan', 941, 207, 88, True)
-    edge([(855, bawah('Tugas')), (855, 635)], 'startArrow=diamondThin;startFill=1;startSize=16;endArrow=none;')
-    teks('1', 857, bawah('Tugas') + 6, 16); teks('0..*', 857, 618); teks('terdiri atas', 880, bawah('Tugas') + 14, 90, True)
+    edge([(855, bawah('Tugas')), (855, 675)], 'startArrow=diamondThin;startFill=1;startSize=16;endArrow=none;')
+    teks('1', 857, bawah('Tugas') + 6, 16); teks('0..*', 857, 658); teks('terdiri atas', 880, bawah('Tugas') + 14, 90, True)
     edge([(1030, 350), (940, 350)], plain)
     teks('0..1', 1000, 352, 30); teks('1', 944, 352, 16); teks('mengurutkan', 941, 332, 88, True)
     edge([(1030, 500), (940, 500)], plain)
     teks('0..*', 1000, 502, 30); teks('0..*', 944, 502, 30); teks('menganalisis', 941, 482, 88, True)
-    edge([(770, 650), (670, 650)], plain)
-    teks('0..*', 722, 652, 30); teks('0..1', 674, 652, 30)
-    teks('ditugaskan', 680, 618, 80, True); teks('kepada', 680, 632, 80, True)
-    edge([(400, 650), (500, 650)], plain)
-    teks('1', 404, 652, 16); teks('1..*', 468, 652, 30); teks('beranggotakan', 401, 632, 98, True)
-    edge([(315, bawah('KetuaKelompok')), (315, 600)], plain)
-    teks('1', 317, bawah('KetuaKelompok') + 1, 16); teks('0..*', 317, 582); teks('mengetuai', 232, 552, 80, True, 'right')
-    edge([(585, 600), (585, 535), (440, 535), (440, 350), (400, 350)], plain)
-    teks('0..*', 587, 582); teks('1', 406, 352, 16); teks('merujuk ke', 470, 517, 80, True)
+    edge([(770, 705), (670, 705)], plain)
+    teks('0..*', 722, 707, 30); teks('0..1', 674, 707, 30)
+    teks('ditugaskan', 673, 672, 80, True); teks('kepada', 673, 687, 80, True)
+    edge([(400, 675), (500, 675)], plain)
+    teks('1', 404, 677, 16); teks('1..*', 468, 677, 30); teks('beranggotakan', 401, 657, 98, True)
+    edge([(315, bawah('KetuaKelompok')), (315, 625)], plain)
+    teks('1', 317, bawah('KetuaKelompok') + 1, 16); teks('0..*', 317, 607); teks('mengetuai', 232, 597, 80, True, 'right')
+    edge([(585, 625), (585, 597), (440, 597), (440, 335), (400, 335)], plain)
+    teks('0..*', 587, 607); teks('1', 406, 337, 16); teks('merujuk ke', 470, 579, 80, True)
     y_bawah = bawah('KelompokTugasBesar') + 28
-    edge([(315, bawah('KelompokTugasBesar')), (315, y_bawah), (757, y_bawah), (757, 520), (770, 520)], plain)
-    teks('0..1', 318, y_bawah - 18); teks('1', 757, 502, 14); teks('mengerjakan', 480, y_bawah - 8, 90, True)
+    y_tugas = bawah('Tugas') - 15
+    edge([(315, bawah('KelompokTugasBesar')), (315, y_bawah), (757, y_bawah), (757, y_tugas), (770, y_tugas)], plain)
+    teks('0..1', 318, y_bawah - 18); teks('1', 755, y_tugas - 18, 14); teks('mengerjakan', 480, y_bawah - 8, 90, True)
 
     for nama, (attr, ops) in kelas.items():
         x, y = POS[nama]

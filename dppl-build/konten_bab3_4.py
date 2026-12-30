@@ -10,7 +10,7 @@ import subprocess
 
 import classgen
 import konten_bab3
-from data_seq import RINCI
+from data_seq import RINCI, RINCI_LAYAR
 from data_uc import PAGES, UC
 
 BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -18,6 +18,10 @@ CD_SRC = os.path.join(BASE, 'diagram', 'ClassDiagram_Tel-UTask.drawio')
 CD_PNG = os.path.join(BASE, 'dppl', 'ClassDiagram_Entity_Tel-UTask.png')
 CD_DPPL = os.path.join(BASE, 'dppl', 'ClassDiagram_Entity_Tel-UTask.drawio')
 DRAWIO = r'C:\Users\Irgie\AppData\Local\Programs\draw.io\draw.io.exe'
+
+
+# Atribut yang ditemukan pada tahap perancangan dan belum ada pada class diagram SKPL.
+ATRIBUT_TEKNIS = {'Mahasiswa': ['Token Perangkat', 'Waktu Sinkron CeLOE'], 'Tugas': ['ID Eksternal']}
 
 
 # ------------------------------------------------------------------ pembacaan data
@@ -130,6 +134,9 @@ def kumpulkan():
                 memakai.setdefault(ctl, {})[cls] = tipe[cls]
             for sig in daftar:
                 ops.setdefault(cls, {}).setdefault(_nama_op(sig), sig)
+    for cls, daftar in RINCI_LAYAR.items():
+        for sig in daftar:
+            ops.setdefault(cls, {}).setdefault(_nama_op(sig), sig)
     return tipe, ops, dipanggil, memakai
 
 
@@ -149,14 +156,11 @@ def daftar_kelas():
         gab = {_nama_op(o): o for o in op}
         for k, v in ops.get(nama, {}).items():
             gab.setdefault(k, v)
-        kelas.append((nama, 'Entity', attr, list(gab.values())))
+        kelas.append((nama, 'Entity', attr + ATRIBUT_TEKNIS.get(nama, []), list(gab.values())))
     for urut in ('Controller', 'Gateway', 'Boundary'):
         for nama in sorted(n for n, t in tipe.items() if t == urut):
             attr = atribut_boundary(nama) if urut == 'Boundary' else []
             daftar = list(ops.get(nama, {}).values())
-            if nama == 'PengingatController':
-                if 'kirimPengingatJatuhTempo()' not in daftar:
-                    daftar.append('kirimPengingatJatuhTempo()')
             kelas.append((nama, urut, attr, daftar))
     return kelas, dipanggil, memakai
 
@@ -165,7 +169,8 @@ def daftar_kelas():
 def ekspor_class_diagram():
     """Bangun class diagram perancangan (entity SKPL + operasi dari sequence diagram) lalu ekspor ke PNG."""
     tipe, ops, _, _ = kumpulkan()
-    classgen.buat(CD_SRC, CD_DPPL, {k: list(ops.get(k, {}).values()) for k, t in tipe.items() if t == 'Entity'})
+    classgen.buat(CD_SRC, CD_DPPL, {k: list(ops.get(k, {}).values()) for k, t in tipe.items() if t == 'Entity'},
+                  ATRIBUT_TEKNIS)
     subprocess.run([DRAWIO, '-x', '-f', 'png', '-s', '2', '-b', '10', '-o', CD_PNG, CD_DPPL],
                    check=True, capture_output=True, timeout=180)
 
@@ -179,7 +184,8 @@ def bab3_2(d, kelas, dipanggil, memakai):
         'yang ditambahkan pada perancangan (subbab 3.1) tidak digambar pada diagram ini agar tetap terbaca. '
         f'Ketergantungan controller terhadap kelas lain dirangkum pada {tabel_dep}, dan daftar lengkap semua kelas '
         'beserta operasinya ada pada subbab 3.3. Operasi entity yang muncul pada sequence diagram atau rancangan '
-        'controller tetapi belum tercantum pada diagram SKPL sudah ditambahkan pada diagram kelas ini.')
+        'controller tetapi belum tercantum pada diagram SKPL sudah ditambahkan pada diagram kelas ini, begitu juga atribut Token Perangkat, '
+        'Waktu Sinkron CeLOE, dan ID Eksternal.')
     d.p(f'Data ketergantungan pada '
         f'{tabel_dep} diambil dari sequence diagram pada subbab 3.1 dan rancangan controller.', before=120)
     d.cap_tabel('Ketergantungan controller')
@@ -208,9 +214,9 @@ def bab3_3(d, kelas):
     d.p(f'Subbab ini mendaftar seluruh {len(kelas)} kelas yang dipakai pada perancangan dengan pola MVC: '
         f'{n["Entity"]} entity (model), {n["Boundary"]} boundary (view), {n["Controller"]} controller, dan '
         f'{n["Gateway"]} gateway ke sistem eksternal. Daftar disajikan pada {d.next_tabel()}. Atribut entity '
-        'mengikuti class diagram SKPL. Atribut boundary adalah objek UI pada subbab 3.1 (tanpa menu navigasi). '
+        'mengikuti class diagram SKPL, ditambah tiga atribut teknis yang dijelaskan di bawah tabel. Atribut boundary adalah objek UI pada subbab 3.1 (tanpa menu navigasi). '
         'Operasi diambil dari pesan pada sequence diagram subbab 3.1, ditambah operasi internal controller ke '
-        'gateway dan entity yang tidak digambar pada sequence diagram ringkas. Controller dan gateway tidak menyimpan '
+        'gateway dan entity serta operasi layar di luar langkah use case scenario, yang tidak digambar pada sequence diagram ringkas. Controller dan gateway tidak menyimpan '
         'atribut data. Tanda + berarti public.')
     d.cap_tabel('Daftar kelas perancangan')
     rows = []
@@ -233,8 +239,8 @@ def bab3_3(d, kelas):
         'pada sequence diagram adalah milik KelompokTugasBesar. Nama operasi SKPL dipertahankan; '
         'parameternya ditulis pada sequence diagram dan subbab 3.4. Kolom kunci asing, misalnya id_mahasiswa '
         'dan kode_mk, berasal dari relasi pada class diagram. Atribut teknis di luar SKPL adalah '
-        'token_perangkat pada Mahasiswa (untuk push notification) dan id_eksternal pada Tugas (identitas tugas '
-        'pada CeLOE).', before=60)
+        'token_perangkat pada Mahasiswa (untuk push notification), waktu_sinkron_celoe pada Mahasiswa (waktu impor CeLOE terakhir pada P03 dan P05), '
+        'dan id_eksternal pada Tugas (identitas tugas pada CeLOE).', before=60)
 
 
 # ------------------------------------------------------------------ 3.4
@@ -306,7 +312,7 @@ def bab3_4(d):
          catatan='Pengingat dianggap aktif jika masih ada baris pengingat yang belum terkirim untuk tugas '
                  'tersebut, dan jadwal lama dibatalkan dulu agar tidak ganda. Operasi yang sama dipakai untuk menyusun '
                  'ulang jadwal. Jika tenggat tugas diubah, TugasController membatalkan dan menjadwalkan ulang '
-                 'lewat Pengingat.batalkan() dan jadwalkan(). Jika tenggat kurang dari 3 jam, tidak ada jadwal yang dibuat. '
+                 'lewat Pengingat.batalkan() dan jadwalkan(). Operasi nonaktifkanPengingat(idTugas) hanya menjalankan langkah pembatalan. Jika tenggat kurang dari 3 jam, tidak ada jadwal yang dibuat. '
                  'Selisih jenis pengingat adalah 3 hari, 1 hari, dan 3 jam sebelum tenggat (FR-07).')
     algo(d, 'Kelas PengingatController (pengiriman)', 'PengingatController',
          'kirimPengingatJatuhTempo()   // dipicu penjadwal server setiap menit',

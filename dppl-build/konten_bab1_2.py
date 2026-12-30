@@ -248,8 +248,8 @@ def bab2(d):
             'menulis entity **Tugas**.',
         ]),
         ('Pengingat, Sub-tugas, dan Filter', [
-            '**SheetPengingat** dipakai untuk mengaktifkan pengingat. **PengingatController** membuat jadwal '
-            'pada entity **Pengingat** ; **TugasController** menjadwalkannya ulang jika tenggat tugas diubah. Penjadwal server mengirim notifikasi melalui **FCMGateway**. '
+            '**SheetPengingat** dipakai untuk mengaktifkan dan menonaktifkan pengingat. **PengingatController** membuat jadwal '
+            'pada entity **Pengingat**, sedangkan **TugasController** menjadwalkannya ulang jika tenggat tugas diubah. Penjadwal server mengirim notifikasi melalui **FCMGateway**. '
             'Token perangkat diambil dari entity **Mahasiswa**. Notifikasi tampil di perangkat sebagai '
             '**NotifikasiTugas**.',
             '**HalamanSubTugas** dan **SubTugasController** mengelola entity **SubTugas** serta menghitung '
@@ -269,7 +269,7 @@ def bab2(d):
         ('Koordinasi Tugas Besar', [
             '**HalamanTugasBesar**, **SheetTambahAnggota**, dan **HalamanPembagianSubTugas** dipakai Ketua '
             'Kelompok untuk menambah anggota via NIM, membagikan sub-tugas, dan memantau progres.',
-            '**KelompokController** memastikan tugas berkategori Tugas Besar dan dimiliki Ketua Kelompok, '
+            '**KelompokController** memastikan tugas berkategori Tugas Besar dan dimiliki Ketua Kelompok melalui entity **Tugas**, '
             'memverifikasi NIM pada entity **Mahasiswa**, lalu memakai entity '
             '**KelompokTugasBesar** untuk menambah **AnggotaKelompok**, membagikan **SubTugas** kepada anggota, '
             'dan menampilkan progres. Pemberitahuan penugasan dikirim melalui **FCMGateway**.',

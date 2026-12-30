@@ -23,8 +23,9 @@ def cover_fix(items):
     # kotak kepala sampul dalam: isi "Halaman <#>/<jml #>" dengan field
     fld = lambda f: (f'<w:fldSimple w:instr=" {f} \\* MERGEFORMAT "><w:r><w:rPr><w:sz w:val="22"/></w:rPr>'
                      '<w:t>1</w:t></w:r></w:fldSimple>')
-    n = 0
-    for k, x in enumerate(out):
+    # SKPL sudah memuat field nomor halaman pada sel ini; field-nya ikut tersalin apa adanya
+    n = sum('NUMPAGES' in x for x in out)
+    for k, x in enumerate(out if not n else []):
         x, m = re.subn(r'(<w:t>Halaman</w:t></w:r>)(</w:p>)',
                        lambda g: g.group(1) + '<w:r><w:rPr><w:sz w:val="22"/></w:rPr><w:t xml:space="preserve"> </w:t></w:r>'
                        + fld('PAGE') + '<w:r><w:rPr><w:sz w:val="22"/></w:rPr><w:t>/</w:t></w:r>' + fld('NUMPAGES')

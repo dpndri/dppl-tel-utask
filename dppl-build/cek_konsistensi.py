@@ -139,7 +139,7 @@ for i, v in enumerate(cd):
 entity = {o for o, t in dipakai.items() if 'Entity' in t}
 # entity yang dipakai controller pada rincian rancangan (data_seq.RINCI), tidak digambar pada sequence ringkas
 from data_seq import RINCI
-entity |= {k for deps in RINCI.values() for k in deps if not k.endswith(('Gateway', 'Controller')) and not k.startswith('Halaman')}
+entity |= {k for deps in RINCI.values() for k in deps if not k.endswith(('Gateway', 'Controller')) and k not in {p[0] for p in PAGES.values()}}
 for e in entity - set(kelas_cd):
     lapor('5 Entity vs class diagram SKPL', f'Entity {e} tidak ada di class diagram SKPL')
 DIJELASKAN = {'KetuaKelompok', 'KetuaKelas', 'Admin', 'Pengguna'}   # dijelaskan pada pembuka 3.1

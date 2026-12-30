@@ -111,7 +111,7 @@ PAGES = {
     'P09': ('SheetPengingat', 'Bottom sheet pengaturan pengingat berjenjang.', [
         ('TXT_Judul', 'Text', 'Pengingat', 'Judul panel.'),
         ('TGL_Pengingat', 'Switch', 'Aktifkan pengingat', 'Mengaktifkan atau menonaktifkan pengingat tugas.'),
-        ('TXT_Jadwal', 'Text', 'H-3 hari, H-1 hari, H-3 jam', 'Menampilkan waktu kirim pengingat yang masih akan datang.'),
+        ('TXT_Jadwal', 'Text', 'H-3 hari, H-1 hari, H-3 jam', 'Menampilkan waktu kirim setiap pengingat dan statusnya: terjadwal, atau terlewat dan tidak dijadwalkan.'),
         ('TXT_Info', 'Text', '“Pengingat dibatalkan otomatis jika tugas selesai.”', 'Keterangan untuk pengguna.'),
         ('BTN_Simpan', 'Button', 'Simpan', 'Menyimpan pengaturan pengingat.'),
     ]),
@@ -137,7 +137,7 @@ PAGES = {
         ('TXT_Info', 'Text', '“Dihitung dari tenggat 50%, SKS 30%, dan tingkat kesulitan 20%.”',
          'Menjelaskan dasar perhitungan dan bahwa rekomendasi bersifat saran.'),
         ('LST_Rekomendasi', 'List', 'Urutan tugas', 'Setiap item memuat nomor urut, judul, mata kuliah, tenggat, dan skor P.'),
-        ('BTN_AturUrutan', 'Drag Handle', 'Atur urutan', 'Pengguna dapat mengubah urutan sendiri tanpa mengubah skor.'),
+        ('BTN_AturUrutan', 'Drag Handle', 'Atur urutan', 'Pengguna dapat mengubah urutan sendiri tanpa mengubah skor. Urutan dihitung ulang dari skor saat halaman dibuka lagi.'),
         ('TXT_Kosong', 'Text', '“Belum ada tugas untuk direkomendasikan”', 'Tampil jika tidak ada tugas belum selesai.'),
     ]),
     'P13': ('HalamanTugasBesar', 'Halaman koordinasi satu tugas besar bagi Ketua Kelompok.', [

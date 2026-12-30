@@ -27,7 +27,10 @@ SEQ = {
                           ('m', 'ctl', 'ber', 'tampilkanBeranda()', 7)])])],
         catatan_seq='HalamanSSO adalah web view milik layanan SSO Tel-U: kredensial diisi dan diverifikasi di sana, '
                     'tidak diteruskan ke AuthController, dan password tidak disimpan aplikasi (NFR-01). Lifeline '
-                    'HalamanSSO mewakili layanan SSO eksternal secara utuh, termasuk verifikasi kredensialnya.'),
+                    'HalamanSSO mewakili layanan SSO eksternal secara utuh, termasuk verifikasi kredensialnya. Setelah tampil, '
+                    'HalamanBeranda memuat ringkasannya lewat muatRingkasan(): waktu sinkronisasi dari ProfilKRSController, '
+                    'tugas aktif, tenggat terdekat, dan tiga rekomendasi teratas dari RekomendasiController, serta '
+                    'persentase tepat waktu dari AnalitikController. Pemuatan ini tidak digambar karena bukan langkah UCS-01.'),
     2: dict(
         parts=[('a', 'Mahasiswa', 'actor'), ('hal', ':HalamanProfilKRS', 'boundary'),
                ('ctl', ':ProfilKRSController', 'control'), ('mhs', ':Mahasiswa', 'entity'), ('krs', ':KRS', 'entity')],
@@ -128,7 +131,7 @@ SEQ = {
         seq=[('m', 'a', 'sh', 'aktifkanPengingat()', 1),
              ('m', 'sh', 'ctl', 'aktifkanPengingat(idTugas)', 1),
              ('m', 'ctl', 'tg', 'tenggat = ambilTenggat(idTugas)', 2),
-             ('loop', '[jenis ∈ {H-3 hari, H-1 hari, H-3 jam} yang waktunya belum lewat]', [
+             ('loop', '[setiap jenis pengingat yang belum lewat]', [
                  ('m', 'ctl', 'pi', 'jadwalkan(idTugas, jenis, tenggat)', 2)]),
              ('s', 'ctl', 'kirimPengingatJatuhTempo()', 3),
              ('m', 'ctl', 'pi', 'daftar = ambilJatuhTempo(sekarang)', 3),
@@ -144,7 +147,9 @@ SEQ = {
         catatan_seq='Notifikasi dikirim ke perangkat melalui FCMGateway dan membawa idTugas, sehingga tugas terkait '
                     'dapat dibuka dari notifikasi. Operasi kirimPengingatJatuhTempo dipicu penjadwal server saat waktu pengingat tercapai, dan setiap '
                     'pengingat pada daftar memuat idTugas (subbab 3.4). '
-                    'Eksepsi 3a mengakhiri use case untuk pengingat tersebut saja.'),
+                    'Eksepsi 3a mengakhiri use case untuk pengingat tersebut saja. Jika pengingat dinonaktifkan pada SheetPengingat, '
+                    'PengingatController.nonaktifkanPengingat() membatalkan semua pengingat tugas itu yang belum terkirim; '
+                    'aksi ini tidak digambar karena bukan langkah UCS-07.'),
     8: dict(
         parts=[('a', 'Mahasiswa', 'actor'), ('det', ':HalamanDetailTugas', 'boundary'),
                ('hal', ':HalamanSubTugas', 'boundary'), ('ctl', ':SubTugasController', 'control'),
@@ -198,7 +203,8 @@ SEQ = {
                      ('m', 'ctl', 'hal', 'tampilkanRekomendasi(daftarRekomendasi)', 5),
                      ('m', 'a', 'hal', 'tinjauRekomendasi()', 6)])])],
         catatan_seq='Nilai kodeMK dan tenggat berasal dari setiap tugas pada daftarTugas. Aturan skor dijelaskan '
-                    'pada subbab 3.4.'),
+                    'pada subbab 3.4. Perubahan urutan manual ditangani HalamanRekomendasi.aturUrutan() pada tampilan saja, '
+                    'sehingga skor tidak berubah; aksi ini tidak digambar karena bukan langkah UCS-10.'),
     11: dict(
         parts=[('a', 'Ketua Kelompok', 'actor'), ('tb', ':HalamanTugasBesar', 'boundary'),
                ('sh', ':SheetTambahAnggota', 'boundary'),
@@ -219,10 +225,14 @@ SEQ = {
                           ('m', 'ctl', 'kel', 'progres = tampilkanProgres()', 7),
                           ('m', 'ctl', 'tb', 'tampilkanProgres(progres)', 7),
                           ('m', 'a', 'tb', 'pantauProgres()', 8)])])],
-        catatan_seq='Dari HalamanTugasBesar, Ketua Kelompok memilih Tambah via NIM (SheetTambahAnggota) dan Bagi '
+        catatan_seq='Saat dibuka, HalamanTugasBesar memanggil KelompokController.muatTugasBesar(), yang memeriksa kategori dan '
+                    'pemilik tugas lewat Tugas.periksaTugasBesar(), lalu menampilkan anggota dan progres yang sudah tersimpan. '
+                    'Dari HalamanTugasBesar, Ketua Kelompok memilih Tambah via NIM (SheetTambahAnggota) dan Bagi '
                     'Sub-tugas (HalamanPembagianSubTugas). Isian pembagian memuat pasangan idSubTugas dan idAnggota. '
                     'Operasi tambahAnggota pada KelompokTugasBesar sekaligus membuat objek AnggotaKelompok. '
-                    'Pemberitahuan penugasan dikirim melalui FCMGateway.'),
+                    'Setelah pembagian disimpan, HalamanPembagianSubTugas menampilkan pesan “Pembagian tersimpan”. '
+                    'Pemberitahuan penugasan dikirim melalui FCMGateway. Jika pemberitahuan itu diketuk, '
+                    'KelompokController.bukaPenugasan() menampilkan HalamanSubTugas (P08).'),
     12: dict(
         parts=[('a', 'Mahasiswa', 'actor'), ('hal', ':HalamanAnalitik', 'boundary'), ('ctl', ':AnalitikController', 'control'),
                ('tg', ':Tugas', 'entity'), ('an', ':AnalitikTugas', 'entity')],
@@ -250,18 +260,37 @@ RINCI = {
     'ProfilKRSController': {'SesiLogin': ['validasiSesi(idSesi)'],
                             'AkademikGateway': ['periksaIzinAkses(token)', 'ambilProfilDanKRS(nim)'],
                             'HalamanProfilKRS': ['aturTingkatKesulitan(kodeMK, nilai)'],
-                            'ProfilKRSController': ['aturTingkatKesulitan(kodeMK, nilai)'],
+                            'ProfilKRSController': ['aturTingkatKesulitan(kodeMK, nilai)',
+                                                    'ambilStatusSinkron(idMahasiswa)'],
                             'MataKuliah': ['simpanMataKuliah(kode, nama, sks)'],
-                            'DetailKRS': ['simpanDetail(kodeMK)', 'aturTingkatKesulitan()']},
+                            'DetailKRS': ['simpanDetail(kodeMK)', 'aturTingkatKesulitan()'],
+                            # ringkasan P03: waktu sinkronisasi CeLOE dan KRS
+                            'HalamanBeranda': ['muatRingkasan()'],
+                            'KRS': ['ambilWaktuSinkron(idMahasiswa)']},
+    'AnalitikController': {'HalamanBeranda': ['muatRingkasan()']},
     'ImporCeLOEController': {'SesiLogin': ['validasiSesi(idSesi)'],
                              'CeLOEGateway': ['periksaIzinIntegrasi(token)', 'ambilTugas(daftarMK)']},
-    'PengingatController': {'Tugas': ['ambilTenggat(idTugas)'],
+    'PengingatController': {'SheetPengingat': ['nonaktifkanPengingat()'],
+                            'PengingatController': ['nonaktifkanPengingat(idTugas)'],
+                            'Tugas': ['ambilTenggat(idTugas)'],
                             'Pengingat': ['ambilJatuhTempo(sekarang)', 'tandaiTerkirim()'],
                             'Mahasiswa': ['ambilTokenPerangkat(idMahasiswa)'],
                             'FCMGateway': ['kirimNotifikasi(tokenPerangkat, pesan)']},
     'SubTugasController': {'SubTugas': ['hitungSelesaiDanTotal(idTugas)']},
     'TugasController': {'Pengingat': ['batalkan()', 'jadwalkan(idTugas, jenis, tenggat)']},
-    'KelompokController': {'AnggotaKelompok': ['buatAnggota(nim, peran)'],
+    'KelompokController': {'HalamanTugasBesar': [],
+                           'NotifikasiTugas': [],
+                           'KelompokController': ['muatTugasBesar(idTugas)', 'bukaPenugasan(idTugas)'],
+                           'Tugas': ['periksaTugasBesar(idTugas, idMahasiswa)'],
+                           'AnggotaKelompok': ['buatAnggota(nim, peran)'],
                            'Mahasiswa': ['ambilTokenPerangkat(idMahasiswa)'],
                            'FCMGateway': ['kirimNotifikasi(tokenPerangkat, pesan)']},
+}
+
+# Operasi layar di luar langkah use case scenario, jadi tidak digambar pada sequence diagram: {layar: [operasi]}.
+RINCI_LAYAR = {
+    'HalamanKalender': ['tampilkanPesan(pesan)'],
+    'HalamanRekomendasi': ['aturUrutan(urutanBaru)'],
+    'HalamanPembagianSubTugas': ['tampilkanPesan(pesan)'],
+    'HalamanSubTugas': ['tampilkanSubTugas(idTugas)'],
 }

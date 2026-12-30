@@ -275,7 +275,7 @@ def p03():
                     f'<div style="flex:1"><div style="font-size:13.5px;font-weight:500">{t[0]}</div>'
                     f'<div class="small">{t[2]}</div></div>{prio(t[3])}</div>'
                     for i, t in enumerate([TUGAS[1], TUGAS[0], TUGAS[2]]))
-    b = statusbar() + appbar('Beranda', actions=f'<span class="ib">{ic("bell")}</span>') + f"""
+    b = statusbar() + appbar('Beranda') + f"""
 <div class="content">
  <div style="font-size:20px;font-weight:500;margin:2px 2px 10px">Halo, Andi Pratama</div>
  <div class="card row" style="padding:10px 12px">{ic('sync', 20, '#2E7D32')}
