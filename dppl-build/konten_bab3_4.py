@@ -10,6 +10,7 @@ import subprocess
 
 import classgen
 import konten_bab3
+import seqgen
 from data_seq import RINCI, RINCI_LAYAR
 from data_uc import PAGES, UC
 
@@ -17,7 +18,7 @@ BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CD_SRC = os.path.join(BASE, 'diagram', 'ClassDiagram_Tel-UTask.drawio')
 CD_PNG = os.path.join(BASE, 'dppl', 'ClassDiagram_Entity_Tel-UTask.png')
 CD_DPPL = os.path.join(BASE, 'dppl', 'ClassDiagram_Entity_Tel-UTask.drawio')
-DRAWIO = r'C:\Users\Irgie\AppData\Local\Programs\draw.io\draw.io.exe'
+DRAWIO = seqgen.DRAWIO
 
 
 # Atribut yang ditemukan pada tahap perancangan dan belum ada pada class diagram SKPL.

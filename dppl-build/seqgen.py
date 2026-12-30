@@ -15,7 +15,9 @@ import os
 import re
 import subprocess
 
-DRAWIO = r'C:\Users\Irgie\AppData\Local\Programs\draw.io\draw.io.exe'
+# Lokasi draw.io desktop; atur variabel lingkungan DRAWIO jika dipasang di tempat lain.
+DRAWIO = os.environ.get('DRAWIO') or os.path.join(
+    os.environ.get('LOCALAPPDATA', ''), 'Programs', 'draw.io', 'draw.io.exe')
 SP = 175          # jarak antar-lifeline
 X0 = 165          # ruang kiri untuk penanda langkah UCS
 TOP = 40

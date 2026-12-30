@@ -15,7 +15,7 @@ Repo ini berisi dokumen dan rancangan, bukan kode aplikasinya.
 
 | Dokumen | File |
 |---|---|
-| SKPL (SKPL-TUT-01), Revisi C | [Word](SKPL_Tel-UTask_IF-49-08_RevisiC.docx) |
+| SKPL (SKPL-TUT-01), Revisi C | [Word](SKPL_Tel-UTask_IF-49-08_RevisiC.docx), [PDF](SKPL.pdf) |
 | DPPL (DPPL-TUT-01) | [Word](DPPL_Tel-UTask_IF-49-08.docx), [PDF](DPPL.pdf) |
 
 ## Use Case
@@ -37,7 +37,7 @@ Repo ini berisi dokumen dan rancangan, bukan kode aplikasinya.
 
 | Folder | Isi |
 |---|---|
-| `diagram/` | Diagram SKPL: use case, activity, class, dan flow map (draw.io) |
+| `diagram/` | Diagram SKPL: use case, class, flow map, dan activity diagram #2, #3, #6, dan #8 (draw.io). Activity diagram lengkap ada di dokumen SKPL |
 | `dppl/` | Diagram DPPL: arsitektur, class entity, dan 12 sequence diagram (draw.io dan PNG) |
 | `ui-design/` | Rancangan 17 layar aplikasi (HTML, PNG, dan SVG) |
 | `dppl-build/` | Skrip penyusun dokumen DPPL |
@@ -48,14 +48,14 @@ Nama, NIM, mata kuliah, dan tugas pada gambar layar hanya data contoh.
 <summary><b>Membangun ulang DPPL</b></summary>
 <br>
 
-Perlu Windows, Python 3 dengan Pillow, dan Microsoft Word. Ganti `<folder>` dengan path lengkap folder sementara dan `<repo>` dengan path lengkap repo ini.
+Perlu Windows, Python 3 dengan Pillow, Microsoft Word, dan draw.io desktop. Jika draw.io tidak terpasang di `%LOCALAPPDATA%\Programs\draw.io`, isi variabel lingkungan `DRAWIO` dengan path lengkap `draw.io.exe`. Ganti `<folder>` dengan path lengkap folder sementara dan `<repo>` dengan path lengkap repo ini.
 
 ```powershell
 python dppl-build/build.py <folder>
 powershell -ExecutionPolicy Bypass -File dppl-build/finalize.ps1 -in <folder>\DPPL_mentah.docx -outDocx <repo>\DPPL_Tel-UTask_IF-49-08.docx -outPdf <repo>\DPPL.pdf
 ```
 
-Isi dokumen ada di `konten_*.py`, data use case di `data_uc.py`, dan data sequence diagram di `data_seq.py`. File `SD01`–`SD12` dibuat dari `data_seq.py`, jadi ubah datanya, bukan file draw.io-nya.
+Isi dokumen ada di `konten_*.py`, data use case di `data_uc.py`, dan data sequence diagram di `data_seq.py`. File `SD01`–`SD12` dibuat dari `data_seq.py`, jadi ubah datanya, bukan file draw.io-nya. `ClassDiagram_Tel-UTask_landscape.drawio` adalah versi mendatar dari class diagram SKPL, yang dipakai pada dokumen SKPL.
 
 Periksa konsistensi DPPL dengan SKPL dan diagram:
 
@@ -65,10 +65,11 @@ python cek_konsistensi.py ../DPPL_Tel-UTask_IF-49-08.docx ../SKPL_Tel-UTask_IF-4
 python cek_langkah.py .
 ```
 
-Buat ulang gambar layar (perlu Microsoft Edge):
+Buat ulang gambar layar (perlu Microsoft Edge; SVG juga perlu Node.js):
 
 ```powershell
 python ui-design/build_ui.py
+node ui-design/build_figma_svg.mjs
 ```
 
 </details>
